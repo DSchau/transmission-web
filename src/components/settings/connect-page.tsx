@@ -6,6 +6,7 @@ import { CheckCircle, CircleInfo, CircleX, ExclamationTriangle, Globe, Server } 
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Spinner } from '@/components/ui/spinner'
 import {
   connectionAtom,
@@ -106,22 +107,25 @@ export function ConnectPage() {
                     : 'The server must allow cross-origin requests from this page (CORS), including the X-Transmission-Session-Id header. Putting both behind the same reverse proxy avoids that.'
               }
             >
-              <fieldset aria-label="Server" className="divide-y">
+              <RadioGroup
+                aria-label="Server"
+                value={field.state.value}
+                onValueChange={(value) => field.handleChange(value as typeof field.state.value)}
+                className="gap-0 divide-y"
+              >
                 <ModeOption
-                  checked={field.state.value === 'same-origin'}
-                  onSelect={() => field.handleChange('same-origin')}
+                  value="same-origin"
                   icon={<Server className="size-4" />}
                   title="This server"
                   description={globalThis.location?.host}
                 />
                 <ModeOption
-                  checked={field.state.value === 'custom'}
-                  onSelect={() => field.handleChange('custom')}
+                  value="custom"
                   icon={<Globe className="size-4" />}
                   title="Another server"
                   description="Connect to a daemon at a different address"
                 />
-              </fieldset>
+              </RadioGroup>
               {field.state.value === 'custom' && (
                 <form.Field name="url">
                   {(urlField) => {
@@ -261,32 +265,28 @@ export function ConnectPage() {
 }
 
 function ModeOption({
-  checked,
-  onSelect,
+  value,
   icon,
   title,
   description,
 }: {
-  checked: boolean
-  onSelect: () => void
+  value: string
   icon: React.ReactNode
   title: string
   description?: string
 }) {
+  const id = useId()
   return (
-    <label className="flex w-full cursor-pointer items-center gap-3 px-5 py-3 hover:bg-muted/50 has-[:focus-visible]:bg-muted/50">
+    <label
+      htmlFor={id}
+      className="flex w-full cursor-pointer items-center gap-3 px-5 py-3 hover:bg-muted/50 has-[:focus-visible]:bg-muted/50"
+    >
       <span className="text-muted-foreground">{icon}</span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-sm">{title}</span>
         {description && <span className="truncate text-muted-foreground text-xs">{description}</span>}
       </span>
-      <input
-        type="radio"
-        name="connection-mode"
-        checked={checked}
-        onChange={onSelect}
-        className="size-4 accent-primary"
-      />
+      <RadioGroupItem id={id} value={value} />
     </label>
   )
 }
