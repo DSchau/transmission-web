@@ -4,10 +4,12 @@ import { RadioGroup, RadioGroupItem } from './radio-group'
 
 function render() {
   return renderToStaticMarkup(
-    <RadioGroup value="a" aria-label="Choice">
-      <RadioGroupItem value="a" aria-label="A" />
-      <RadioGroupItem value="b" aria-label="B" />
-    </RadioGroup>,
+    <form>
+      <RadioGroup value="a" aria-label="Choice">
+        <RadioGroupItem value="a" aria-label="A" />
+        <RadioGroupItem value="b" aria-label="B" />
+      </RadioGroup>
+    </form>,
   )
 }
 
@@ -16,6 +18,7 @@ describe('RadioGroup', () => {
     const html = render()
     expect(html.match(/role="radio"/g)).toHaveLength(2)
     const nativeInputs = html.match(/<input[^>]*type="radio"[^>]*>/g) ?? []
+    expect(nativeInputs).toHaveLength(2)
     for (const input of nativeInputs) {
       expect(input).toContain('aria-hidden="true"')
       expect(input).toContain('opacity:0')
