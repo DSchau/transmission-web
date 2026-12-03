@@ -155,7 +155,7 @@
   --accent-foreground: var(--t-fg);
   --destructive: var(--t-red);
   --border: var(--t-border);
-  --input: var(--t-border);
+  --input: var(--t-input, var(--t-border));
   --ring: var(--t-primary);
   --chart-1: var(--t-primary);
   --chart-2: var(--t-blue);
