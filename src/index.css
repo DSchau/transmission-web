@@ -29,6 +29,7 @@
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
+  --color-control: var(--control);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
@@ -74,6 +75,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
+  --control: var(--input);
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -116,6 +118,7 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
+  --control: var(--input);
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -155,7 +158,8 @@
   --accent-foreground: var(--t-fg);
   --destructive: var(--t-red);
   --border: var(--t-border);
-  --input: var(--t-input, var(--t-border));
+  --input: var(--t-border);
+  --control: var(--t-control, var(--t-border));
   --ring: var(--t-primary);
   --chart-1: var(--t-primary);
   --chart-2: var(--t-blue);

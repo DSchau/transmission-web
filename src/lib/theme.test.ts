@@ -20,7 +20,7 @@ const KEYS = [
   'orange',
 ] as const
 /** Dark mode adds a stronger outline for form controls. */
-const DARK_KEYS = [...KEYS, 'input'] as const
+const DARK_KEYS = [...KEYS, 'control'] as const
 type Palette = Record<(typeof DARK_KEYS)[number], string>
 
 const css = readFileSync(new URL('../themes.css', import.meta.url), 'utf8')
@@ -104,12 +104,23 @@ describe('color themes', () => {
 
         if (mode === 'dark') {
           test('form controls stand out (WCAG 1.4.11)', () => {
-            const input = p.get('input') || p.get('border')
+            const control = p.get('control') || p.get('border')
             for (const surface of [p.get('bg'), p.get('card'), p.get('sidebar')]) {
-              expect(contrast(input, surface)).toBeGreaterThanOrEqual(3)
+              expect(contrast(control, surface)).toBeGreaterThanOrEqual(3)
             }
             // Unchecked switch track: `bg-input/80` over the card.
-            expect(contrast(mix(p.get('card'), input, 0.8), p.get('card'))).toBeGreaterThanOrEqual(3)
+            expect(contrast(mix(p.get('card'), control, 0.8), p.get('card'))).toBeGreaterThanOrEqual(3)
+          })
+
+          test('text on form control fills is legible (WCAG AA)', () => {
+            // Inputs, selects, outline buttons and active tabs fill with `bg-input/30`, `/50` on hover.
+            for (const surface of [p.get('bg'), p.get('card')]) {
+              for (const alpha of [0.3, 0.5]) {
+                const fill = mix(surface, p.get('border'), alpha)
+                expect(contrast(p.get('fg'), fill)).toBeGreaterThanOrEqual(4.5)
+                expect(contrast(p.get('muted-fg'), fill)).toBeGreaterThanOrEqual(4.5)
+              }
+            }
           })
         }
       })
