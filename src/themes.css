@@ -3,6 +3,8 @@
  * onto the app's design tokens for any element with a data-theme attribute. The root gets the
  * user's choice, and theme previews get their own, so a swatch can render any theme in place.
  * Without data-theme, the default (neutral) tokens in index.css apply.
+ * Dark palettes also define --t-control, a stronger outline for form controls (switches,
+ * checkboxes, inputs, active tabs) that keeps 3:1 contrast; light mode falls back to --t-border.
  */
 
 /* GitHub (Primer) */
@@ -29,6 +31,7 @@
   --t-muted: #212830;
   --t-muted-fg: #9198a1;
   --t-border: #3d444d;
+  --t-control: #737a83;
   --t-primary: #4493f8;
   --t-primary-fg: #0d1117;
   --t-red: #f85149;
@@ -59,8 +62,9 @@
   --t-card: #21252b;
   --t-sidebar: #21252b;
   --t-muted: #2c313a;
-  --t-muted-fg: #969ca8;
+  --t-muted-fg: #9aa1ad;
   --t-border: #3e4452;
+  --t-control: #7a808c;
   --t-primary: #61afef;
   --t-primary-fg: #282c34;
   --t-red: #e06c75;
@@ -91,8 +95,9 @@
   --t-card: #343746;
   --t-sidebar: #21222c;
   --t-muted: #44475a;
-  --t-muted-fg: #9ea8cf;
+  --t-muted-fg: #a0aad0;
   --t-border: #44475a;
+  --t-control: #8992b4;
   --t-primary: #bd93f9;
   --t-primary-fg: #282a36;
   --t-red: #ff5555;
@@ -125,6 +130,7 @@
   --t-muted: #313244;
   --t-muted-fg: #a6adc8;
   --t-border: #313244;
+  --t-control: #73778e;
   --t-primary: #cba6f7;
   --t-primary-fg: #1e1e2e;
   --t-red: #f38ba8;
@@ -157,6 +163,7 @@
   --t-muted: #292e42;
   --t-muted-fg: #8a90b3;
   --t-border: #292e42;
+  --t-control: #6f7593;
   --t-primary: #7aa2f7;
   --t-primary-fg: #1a1b26;
   --t-red: #f7768e;
@@ -187,8 +194,9 @@
   --t-card: #073642;
   --t-sidebar: #00212b;
   --t-muted: #073642;
-  --t-muted-fg: #93a1a1;
+  --t-muted-fg: #96a3a3;
   --t-border: #0d4452;
+  --t-control: #7b9093;
   --t-primary: #3a9ae0;
   --t-primary-fg: #002b36;
   --t-red: #dc322f;
@@ -219,8 +227,9 @@
   --t-card: #32302f;
   --t-sidebar: #1d2021;
   --t-muted: #3c3836;
-  --t-muted-fg: #a89984;
+  --t-muted-fg: #aa9b85;
   --t-border: #3c3836;
+  --t-control: #978978;
   --t-primary: #fe8019;
   --t-primary-fg: #282828;
   --t-red: #fb4934;
@@ -254,6 +263,7 @@
   --t-muted: #262626;
   --t-muted-fg: #e0e0e0;
   --t-border: #6fc3df;
+  --t-control: #6fc3df;
   --t-primary: #6fc3df;
   --t-primary-fg: #000000;
   --t-red: #f48771;
@@ -283,8 +293,9 @@
   --t-card: #3b4252;
   --t-sidebar: #292e39;
   --t-muted: #3b4252;
-  --t-muted-fg: #abb4c4;
+  --t-muted-fg: #acb5c4;
   --t-border: #434c5e;
+  --t-control: #97a0b1;
   --t-primary: #88c0d0;
   --t-primary-fg: #2e3440;
   --t-red: #bf616a;
@@ -321,6 +332,7 @@
   --t-muted: #353243;
   --t-muted-fg: #9d95c6;
   --t-border: #353243;
+  --t-control: #857ea8;
   --t-primary: #9580ff;
   --t-primary-fg: #22212c;
   --t-red: #ff9580;
